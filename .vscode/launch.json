@@ -1,0 +1,33 @@
+{
+  // Open the "ToDoList" folder in VS Code, then press F5 in Run and Debug.
+  // Stop "fastapi dev" first: both use port 8000.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend: FastAPI",
+      "type": "debugpy",
+      "request": "launch",
+      // Same as running: python -m uvicorn main:app --port 8000
+      "module": "uvicorn",
+      "args": ["main:app", "--port", "8000"],
+      // Run inside backend/ so imports and .env work
+      "cwd": "${workspaceFolder}/backend",
+      // Use the project's venv (FastAPI, anthropic, etc. live there)
+      "python": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+      // Only stop in YOUR code. Set to false to step into FastAPI/SQLModel.
+      "justMyCode": true
+    },
+    {
+      // Same as above, but the debugger can also stop INSIDE FastAPI's code,
+      // to follow a request from the very start (fastapi/routing.py).
+      "name": "Backend: FastAPI (ver todo, incluye FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+      "justMyCode": false
+    }
+  ]
+}
